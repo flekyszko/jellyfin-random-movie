@@ -19,8 +19,8 @@ A plugin for [Jellyfin](https://jellyfin.org) that adds a 🎲 **dice button** t
 
 ## Requirements
 
-- Jellyfin **10.11.x** (built against `10.11.11`)
-- .NET SDK **9.0** (only needed to build from source)
+- Jellyfin **12.4.x** (built against `12.4.0`)
+- .NET SDK **10.0** (only needed to build from source)
 - A free **TMDB API key** — get one at <https://www.themoviedb.org/settings/api>
 
 ## Installation
@@ -40,12 +40,12 @@ Add the plugin catalog repository, then install from the catalog — no manual d
 ### From a release zip (manual)
 
 1. Download the latest `.zip` from **Releases** and unpack it.
-2. Copy the resulting folder (e.g. `RandomMovie_1.0.0.0`) containing
-   `Jellyfin.Plugin.RandomMovie.dll`, `meta.json` and `runtimeconfig.json`
+2. Copy the resulting folder (e.g. `Random Movie_1.1.0.0`) containing
+   `Jellyfin.Plugin.RandomMovie.dll` and `meta.json`
    into your Jellyfin **plugins** folder:
    - Windows (manual install): `%ProgramData%\Jellyfin\Server\plugins`
    - Direct install: `%UserProfile%\AppData\Local\jellyfin\plugins`
-   - Linux: `/var/lib/jellyfin/plugins`
+   - Linux: `/var/lib/jellyfin/plugins` (linuxserver Docker image: `/config/data/plugins`)
 3. Restart the Jellyfin server.
 
 ## Configuration

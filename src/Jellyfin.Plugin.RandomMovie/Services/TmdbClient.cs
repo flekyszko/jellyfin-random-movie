@@ -285,7 +285,7 @@ public sealed class TmdbClient
 
         var currentYear = DateTime.UtcNow.Year;
 
-        if (year is < 1888 or > currentYear)
+        if (year.HasValue && (year.Value < 1888 || year.Value > currentYear))
         {
             throw new ArgumentOutOfRangeException(nameof(year));
         }

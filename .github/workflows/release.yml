@@ -21,7 +21,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Restore
         run: dotnet restore
@@ -42,13 +42,12 @@ jobs:
         shell: bash
         run: |
           set -e
-          BUILD_DIR="src/Jellyfin.Plugin.RandomMovie/bin/Release/net9.0"
+          BUILD_DIR="src/Jellyfin.Plugin.RandomMovie/bin/Release/net10.0"
           PKG_DIR="${{ steps.version.outputs.pkg_dir }}"
           mkdir -p "$PKG_DIR"
           cp "$BUILD_DIR/Jellyfin.Plugin.RandomMovie.dll" "$PKG_DIR/"
           cp meta.json "$PKG_DIR/"
-          cp src/Jellyfin.Plugin.RandomMovie/runtimeconfig.json "$PKG_DIR/"
-          zip -r "${{ steps.version.outputs.zip }}" "$PKG_DIR"
+          (cd "$PKG_DIR" && zip -r "../${{ steps.version.outputs.zip }}" .)
 
       - name: Compute checksums
         id: checksum
@@ -62,7 +61,7 @@ jobs:
         run: |
           set -e
           THE_VERSION="${{ steps.version.outputs.pkg }}"
-          THE_ABI="10.11.11.0"
+          THE_ABI="12.4.0.0"
           THE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/${{ steps.version.outputs.zip }}"
           TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           cat > manifest.json <<EOF
@@ -77,8 +76,8 @@ jobs:
               "versions": [
                 {
                   "version": "${THE_VERSION}",
-                  "changelog": "Fixes plugin settings page registration and adds a more robust web UI injection.",
-                  "targetAbi": "10.11.11.0",
+                  "changelog": "Jellyfin 12.4 support; the dice button script is injected at request time, so it also works in Docker.",
+                  "targetAbi": "${THE_ABI}",
                   "sourceUrl": "${THE_URL}",
                   "checksum": "${{ steps.checksum.outputs.md5 }}",
                   "timestamp": "${TS}"
